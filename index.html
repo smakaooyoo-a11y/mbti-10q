@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10문항 MBTI 성격 유형 검사</title>
+  <meta name="description" content="단 10가지 일상 질문으로 E/I, S/N, T/F, J/P 네 가지 성향을 균형 있게 알아보는 MBTI 검사" />
+  <meta property="og:title" content="10문항 MBTI 성격 유형 검사" />
+  <meta property="og:description" content="1분 만에 알아보는 나의 MBTI! 4개 축 각 3문항 균형 측정, 성향 그래프와 16가지 유형 궁합까지 확인해 보세요." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='40' font-family='system-ui,sans-serif' font-size='24' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EMB%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --card-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-soft: #edf1f5;
+      --fg: #111827;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #0d625c;
+      --primary-fg: #ffffff;
+      --secondary: #eef2f6;
+      --secondary-fg: #1e293b;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --chart-1: #0f766e;
+      --chart-2: #2563eb;
+      --chart-3: #d97706;
+      --chart-4: #e11d48;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+      --toast-bg: #111827;
+      --toast-fg: #f8fafc;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f1419;
+        --card: #171e26;
+        --card-subtle: #11171d;
+        --border: #2a3441;
+        --border-soft: #222b36;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #2dd4bf;
+        --primary-hover: #5eead4;
+        --primary-fg: #042f2e;
+        --secondary: #222c38;
+        --secondary-fg: #e2e8f0;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --chart-1: #2dd4bf;
+        --chart-2: #60a5fa;
+        --chart-3: #fbbf24;
+        --chart-4: #fb7185;
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+        --toast-bg: #f1f5f9;
+        --toast-fg: #0f1419;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0f1419;
+      --card: #171e26;
+      --card-subtle: #11171d;
+      --border: #2a3441;
+      --border-soft: #222b36;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #2dd4bf;
+      --primary-hover: #5eead4;
+      --primary-fg: #042f2e;
+      --secondary: #222c38;
+      --secondary-fg: #e2e8f0;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --chart-1: #2dd4bf;
+      --chart-2: #60a5fa;
+      --chart-3: #fbbf24;
+      --chart-4: #fb7185;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+      --toast-bg: #f1f5f9;
+      --toast-fg: #0f1419;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    button { font-family: inherit; cursor: pointer; }
+    button:disabled { cursor: not-allowed; }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 32px 24px 48px; }
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      color: inherit;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); line-height: 1.25; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn-sm { font-size: 12px; padding: 7px 12px; border-radius: 9px; font-weight: 500; }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-outline { background: var(--card); color: var(--fg); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); }
+    .btn-ghost-muted { background: var(--card); color: var(--muted); border-color: var(--border); }
+    .btn-ghost-muted:hover:not(:disabled) { color: var(--fg); border-color: var(--primary); }
+    .btn-lg { padding: 14px 26px; font-size: 14px; border-radius: 13px; }
+    .btn-disabled { background: var(--secondary); color: var(--muted); opacity: 0.65; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: border-color 0.15s ease;
+    }
+    .icon-btn:hover { border-color: var(--primary); }
+    .link-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* Main & Cards */
+    main { flex: 1; display: flex; flex-direction: column; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    @media (min-width: 640px) {
+      .card { padding: 32px; }
+    }
+    .card-compact { padding: 20px; border-radius: 18px; }
+    .subcard {
+      background: var(--card-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    /* Typography */
+    h1 { margin: 0; font-size: 26px; line-height: 1.3; letter-spacing: -0.025em; }
+    @media (min-width: 640px) { h1 { font-size: 31px; } }
+    h2 { margin: 0; font-size: 19px; line-height: 1.4; letter-spacing: -0.015em; }
+    @media (min-width: 640px) { h2 { font-size: 21px; } }
+    h3 { margin: 0; font-size: 14px; font-weight: 700; }
+    p { margin: 0; }
+    .lead { margin-top: 12px; font-size: 14px; color: var(--muted); line-height: 1.68; }
+    @media (min-width: 640px) { .lead { font-size: 15px; } }
+
+    /* Intro grid */
+    .axes-preview {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+    }
+    @media (min-width: 640px) {
+      .axes-preview { grid-template-columns: repeat(4, 1fr); }
+    }
+    .axis-mini-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .axis-mini-code { font-size: 14px; font-weight: 700; }
+    .dot { width: 9px; height: 9px; border-radius: 999px; flex-shrink: 0; display: inline-block; }
+    .axis-mini-name { margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .axis-mini-cnt { margin-top: 2px; font-size: 12px; font-weight: 600; opacity: 0.85; }
+    .cta-row {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .cta-row { flex-direction: row; align-items: center; }
+    }
+    .meta-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* History */
+    .history-wrap {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .history-label { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .history-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+      color: var(--fg);
+      font-size: 12px;
+      transition: border-color 0.14s ease;
+    }
+    .history-chip:hover { border-color: var(--primary); }
+
+    /* Progress */
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .step-dots {
+      display: flex;
+      gap: 5px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    .step-dot {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      border: 0;
+      padding: 0;
+      background: var(--border);
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+    .step-dot.is-current { background: var(--primary); }
+    .step-dot.is-done { background: var(--primary); opacity: 0.42; }
+    .step-dot.is-done:hover { opacity: 0.8; }
+
+    /* Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    @media (min-width: 640px) {
+      .options-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .option-card {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--card-subtle);
+      color: var(--fg);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+    }
+    .option-card:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .option-card:active { transform: scale(0.99); }
+    .option-card[data-selected="true"] {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+      background: var(--card);
+    }
+    .option-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .option-card[data-selected="true"] .option-num {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .option-text { font-size: 14px; font-weight: 500; line-height: 1.55; }
+    .option-hint { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .quiz-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .quiz-hint-key { font-size: 12px; color: var(--muted); display: none; }
+    @media (min-width: 640px) { .quiz-hint-key { display: inline; } }
+
+    /* Result layout */
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+    .hero-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    @media (min-width: 640px) {
+      .hero-flex {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .group-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .type-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+    }
+    .type-code {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.05;
+    }
+    @media (min-width: 640px) { .type-code { font-size: 46px; } }
+    .type-title { font-size: 19px; font-weight: 700; color: var(--primary); }
+    .tag-row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .radar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      .radar-wrap {
+        border-left: 1px solid var(--border);
+        padding-left: 22px;
+      }
+    }
+    .action-bar {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Axis bars */
+    .axis-list { display: flex; flex-direction: column; gap: 16px; margin-top: 14px; }
+    .axis-bar-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .axis-bar-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+      display: flex;
+    }
+    .axis-bar-seg {
+      height: 100%;
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 2-col grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .bullet-list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .bullet-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .bullet-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Review items */
+    .review-list {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .review-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .review-badge {
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      font-weight: 700;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* Explore */
+    .filter-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+    .filter-tab {
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .filter-tab[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .explore-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .type-tile {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      color: var(--fg);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .type-tile:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .type-tile.is-mine { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+    .type-tile-code { margin-top: 10px; font-size: 18px; font-weight: 800; letter-spacing: 0.03em; }
+    .type-tile-title { margin-top: 3px; font-size: 12px; color: var(--muted); line-height: 1.35; }
+
+    /* Analyzing spinner */
+    .analyzing-box {
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+      margin: 56px auto;
+      padding: 44px 28px;
+    }
+    .spinner-shell {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 18px;
+      border-radius: 16px;
+      background: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin { animation: spin 2s linear infinite; }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .enter { animation: enter 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 10px);
+      background: var(--toast-bg);
+      color: var(--toast-fg);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-sub { font-size: 12px; color: var(--muted); }
+    .tip-box { margin-bottom: 18px; }
+    .tip-label { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .tip-text { font-size: 13.5px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <button id="brand-home-btn" type="button" class="brand">
+        <span class="brand-mark">MB</span>
+        <div>
+          <div class="brand-title">10문항 MBTI 검사</div>
+          <div class="brand-sub">빠르고 균형 잡힌 성향 테스트</div>
+        </div>
+      </button>
+      <nav class="nav-actions">
+        <button id="theme-toggle-btn" type="button" class="icon-btn" aria-label="화면 테마 전환" title="화면 테마 전환">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+        <button id="nav-explore-btn" type="button" class="btn btn-sm btn-outline">16유형 보기</button>
+        <button id="nav-restart-btn" type="button" class="btn btn-sm btn-ghost-muted hidden">처음으로</button>
+      </nav>
+    </header>
+
+    <main id="main-content"></main>
+
+    <footer>
+      <span>본 검사는 자기 이해와 대화를 돕는 가벼운 참고용 테스트입니다.</span>
+      <span id="history-count-label" class="hidden"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const QUESTIONS = [
+        {
+          id: 1,
+          category: "에너지 방향",
+          axesLabel: "E / I",
+          prompt: "금요일 저녁, 일주일 내내 고생한 나에게 가장 좋은 휴식은?",
+          sub: "마음을 가장 빠르게 채워 주는 쪽을 골라 보세요.",
+          options: [
+            {
+              key: "A",
+              text: "마음이 맞는 친구들을 만나 맛있는 걸 먹으며 신나게 수다를 떤다.",
+              hint: "사람들과 에너지를 주고받을 때 생기가 도는 편",
+              scores: { E: 1 }
+            },
+            {
+              key: "B",
+              text: "조용한 내 공간에서 좋아하는 영상이나 책을 보며 혼자 푹 쉰다.",
+              hint: "방해 없는 혼자만의 시간에서 회복되는 편",
+              scores: { I: 1 }
+            }
+          ]
+        },
+        {
+          id: 2,
+          category: "인식 방식",
+          axesLabel: "S / N",
+          prompt: "처음 가보는 동네에서 저녁 먹을 곳을 고를 때 나는?",
+          sub: "낯선 선택 앞에서 먼저 의존하는 기준을 떠올려 보세요.",
+          options: [
+            {
+              key: "A",
+              text: "지도 앱의 평점, 실제 메뉴 사진, 방문 후기를 꼼꼼히 비교한 뒤 고른다.",
+              hint: "검증된 정보와 구체적인 근거를 신뢰하는 편",
+              scores: { S: 1 }
+            },
+            {
+              key: "B",
+              text: "골목 분위기를 느끼며 걷다가 묘하게 끌리는 간판이나 느낌 오는 곳에 들어간다.",
+              hint: "직감과 새로운 분위기에서 영감을 얻는 편",
+              scores: { N: 1 }
+            }
+          ]
+        },
+        {
+          id: 3,
+          category: "판단 기준",
+          axesLabel: "T / F",
+          prompt: "친구가 \"나 오늘 면접 완전히 망한 것 같아...\"라고 털어놓을 때 먼저 나오는 말은?",
+          sub: "머리보다 입이 먼저 반응하는 첫마디를 골라 보세요.",
+          options: [
+            {
+              key: "A",
+              text: "\"어느 질문에서 막혔는데? 어떤 부분이 아쉬웠는지 같이 짚어보자.\"",
+              hint: "원인을 파악해 실질적인 도움을 주고 싶은 편",
+              scores: { T: 1 }
+            },
+            {
+              key: "B",
+              text: "\"많이 속상했겠다. 그동안 정말 열심히 준비했는데 너무 힘 빠지겠어.\"",
+              hint: "친구의 감정과 노력을 먼저 공감해 주고 싶은 편",
+              scores: { F: 1 }
+            }
+          ]
+        },
+        {
+          id: 4,
+          category: "생활 양식",
+          axesLabel: "J / P",
+          prompt: "다음 달에 2박 3일 여행을 떠나기로 했다면 내 준비 스타일은?",
+          sub: "설레는 여행을 준비할 때 더 편한 방식을 선택하세요.",
+          options: [
+            {
+              key: "A",
+              text: "교통편, 숙소, 시간대별 동선과 플랜 B까지 미리 정리해 둔다.",
+              hint: "예측 가능하고 정돈된 흐름에서 안심하는 편",
+              scores: { J: 1 }
+            },
+            {
+              key: "B",
+              text: "꼭 가고 싶은 곳 몇 군데만 정하고 그날의 날씨와 기분에 맞춰 움직인다.",
+              hint: "여유로운 빈칸과 즉흥적인 발견을 즐기는 편",
+              scores: { P: 1 }
+            }
+          ]
+        },
+        {
+          id: 5,
+          category: "에너지 방향",
+          axesLabel: "E / I",
+          prompt: "낯선 사람들이 모인 스터디나 모임 첫날, 나의 모습에 가까운 것은?",
+          sub: "새로운 모임에서의 자연스러운 첫 행동을 떠올려 보세요.",
+          options: [
+            {
+              key: "A",
+              text: "먼저 가볍게 인사를 건네며 분위기를 풀고 여러 사람과 대화를 나눠 본다.",
+              hint: "대화를 통해 어색함을 깨고 에너지를 얻는 편",
+              scores: { E: 1 }
+            },
+            {
+              key: "B",
+              text: "잠시 분위기를 살피며 이야기를 듣다가 결이 맞는 한두 사람과 깊게 친해진다.",
+              hint: "관찰과 경청을 거쳐 천천히 마음을 여는 편",
+              scores: { I: 1 }
+            }
+          ]
+        },
+        {
+          id: 6,
+          category: "인식 방식",
+          axesLabel: "S / N",
+          prompt: "새로운 아이디어를 설명받거나 공부할 때 더 잘 들어오는 방식은?",
+          sub: "가장 이해가 빠르고 재미있게 느껴지는 쪽을 골라 보세요.",
+          options: [
+            {
+              key: "A",
+              text: "구체적인 예시, 숫자, 단계별 절차가 분명해야 확실히 이해된다.",
+              hint: "눈에 보이는 사실과 현실 적용을 중시하는 편",
+              scores: { S: 1 }
+            },
+            {
+              key: "B",
+              text: "전체적인 큰 그림과 앞으로 펼쳐질 가능성을 먼저 그려 봐야 흥미가 생긴다.",
+              hint: "숨은 맥락과 미래의 흐름을 연결하는 편",
+              scores: { N: 1 }
+            }
+          ]
+        },
+        {
+          id: 7,
+          category: "판단 기준",
+          axesLabel: "T / F",
+          prompt: "함께 하는 팀에서 의견이 엇갈려 결정이 늦어지고 있을 때 더 우선시하는 것은?",
+          sub: "갈등 상황에서 가장 먼저 지키고 싶은 가치입니다.",
+          options: [
+            {
+              key: "A",
+              text: "논리적으로 가장 타당하고 공정한 기준을 세워 객관적으로 결론을 내린다.",
+              hint: "명확한 원칙과 일관된 판단을 중시하는 편",
+              scores: { T: 1 }
+            },
+            {
+              key: "B",
+              text: "구성원 모두가 존중받고 마음이 다치지 않도록 감정과 분위기를 먼저 조율한다.",
+              hint: "관계의 조화와 서로의 납득을 중시하는 편",
+              scores: { F: 1 }
+            }
+          ]
+        },
+        {
+          id: 8,
+          category: "생활 양식",
+          axesLabel: "J / P",
+          prompt: "마감 기한이 일주일 남은 중요한 과제를 맡았을 때 보통 나는?",
+          sub: "실제 평소 습관에 더 가까운 쪽을 솔직하게 골라 보세요.",
+          options: [
+            {
+              key: "A",
+              text: "할 일을 잘게 나눠 매일 조금씩 끝내고, 마감 전날 여유롭게 최종 점검한다.",
+              hint: "계획대로 하나씩 지워 나갈 때 개운한 편",
+              scores: { J: 1 }
+            },
+            {
+              key: "B",
+              text: "자료를 둘러보며 머릿속으로 구상하다가, 집중력이 폭발하는 막판에 몰입해 끝낸다.",
+              hint: "열린 시간을 두고 추진력이 올 때 속도를 내는 편",
+              scores: { P: 1 }
+            }
+          ]
+        },
+        {
+          id: 9,
+          category: "종합 시나리오 ①",
+          axesLabel: "E/I · J/P",
+          prompt: "갑작스럽게 내일 하루 휴가가 생겼다! 가장 먼저 떠오르는 계획은?",
+          sub: "4가지 중 지금 가장 끌리는 하루를 하나 선택하세요.",
+          options: [
+            {
+              key: "A",
+              text: "바로 지인에게 연락해 가보고 싶던 맛집·전시 예약까지 알차게 일정을 잡는다.",
+              hint: "함께하는 즐거움 + 깔끔한 일정 계획",
+              scores: { E: 1, J: 1 }
+            },
+            {
+              key: "B",
+              text: "\"내일 쉬는데 볼 사람?\" 가볍게 연락해 즉흥적으로 만나는 사람과 신나게 논다.",
+              hint: "함께하는 즐거움 + 자유로운 즉흥성",
+              scores: { E: 1, P: 1 }
+            },
+            {
+              key: "C",
+              text: "미뤄둔 정리와 보고 싶었던 영화·독서 리스트를 순서대로 소화하며 충전한다.",
+              hint: "온전한 휴식 + 정돈된 루틴",
+              scores: { I: 1, J: 1 }
+            },
+            {
+              key: "D",
+              text: "알람 없이 늦잠을 자고, 일어나서 그 순간 당기는 대로 산책하거나 뒹굴거린다.",
+              hint: "온전한 휴식 + 유연한 자유",
+              scores: { I: 1, P: 1 }
+            }
+          ]
+        },
+        {
+          id: 10,
+          category: "종합 시나리오 ②",
+          axesLabel: "S/N · T/F",
+          prompt: "새로운 프로젝트를 함께할 때 내가 가장 자연스럽게 맡게 되는 역할은?",
+          sub: "억지로 노력하지 않아도 잘하게 되는 내 강점에 가까운 선택지입니다.",
+          options: [
+            {
+              key: "A",
+              text: "현실적인 예산, 일정, 실행 절차를 점검해 빈틈없는 실무 구조를 잡는다.",
+              hint: "구체적 점검 + 논리적 실행",
+              scores: { S: 1, T: 1 }
+            },
+            {
+              key: "B",
+              text: "팀원들의 컨디션과 실제 사용 환경을 세심하게 챙기며 편안한 협업을 돕는다.",
+              hint: "세심한 배려 + 현실적 지원",
+              scores: { S: 1, F: 1 }
+            },
+            {
+              key: "C",
+              text: "기존의 틀을 깨는 전략과 새로운 시스템을 구상해 더 나은 방향을 제안한다.",
+              hint: "거시적 통찰 + 전략적 설계",
+              scores: { N: 1, T: 1 }
+            },
+            {
+              key: "D",
+              text: "프로젝트의 의미와 비전을 이야기로 풀어내 팀원들에게 영감과 공감을 전한다.",
+              hint: "미래의 비전 + 따뜻한 동기부여",
+              scores: { N: 1, F: 1 }
+            }
+          ]
+        }
+      ];
+
+      const GROUP_META = {
+        NT: { name: "분석형", desc: "통찰과 논리로 시스템을 설계하는 그룹", color: "var(--chart-1)" },
+        NF: { name: "외교형", desc: "의미와 공감으로 가능성을 키우는 그룹", color: "var(--chart-2)" },
+        SJ: { name: "관리자형", desc: "신뢰와 책임으로 질서를 지키는 그룹", color: "var(--chart-3)" },
+        SP: { name: "탐험가형", desc: "유연함과 감각으로 현재를 즐기는 그룹", color: "var(--chart-4)" }
+      };
+
+      const PROFILES = {
+        INTJ: {
+          title: "용의주도한 전략가",
+          group: "NT",
+          summary: "복잡한 문제를 큰 그림으로 바라보고 효율적인 해답을 설계하는 독립적인 사색가입니다. 스스로 납득한 목표에는 놀라운 집중력과 끈기를 발휘합니다.",
+          keywords: ["전략적 사고", "독립성", "높은 기준", "장기 비전"],
+          strengths: ["본질을 빠르게 꿰뚫고 구조를 단순화합니다.", "감정에 흔들리지 않고 장기적인 계획을 밀고 나갑니다.", "스스로 학습하고 성장하려는 동기가 강합니다."],
+          cautions: ["완벽을 추구하느라 시작이나 공유가 늦어질 수 있습니다.", "속마음을 잘 드러내지 않아 차갑게 오해받기도 합니다.", "비효율적인 과정이나 반복에 쉽게 지칩니다."],
+          tips: "결론만 던지기보다 과정을 한두 마디 덧붙이면 주변의 공감이 훨씬 커집니다.",
+          bestMatches: ["ENFP", "ENTP"],
+          complementMatch: "ESFJ",
+          roles: ["기획·전략가", "아키텍트·개발자", "데이터 분석가"]
+        },
+        INTP: {
+          title: "호기심 많은 논리술사",
+          group: "NT",
+          summary: "세상의 원리가 궁금해 끊임없이 질문을 던지는 아이디어 뱅크입니다. 익숙한 상식도 한 번 더 뒤집어 보며 창의적인 해결책을 찾아냅니다.",
+          keywords: ["지적 호기심", "객관성", "독창적 발상", "유연한 사고"],
+          strengths: ["논리적 허점을 정확하게 찾아내고 개선안을 제시합니다.", "틀에 박히지 않은 아이디어를 자연스럽게 떠올립니다.", "타인의 취향과 개성을 편견 없이 존중합니다."],
+          cautions: ["머릿속 시뮬레이션이 길어져 실행을 미룰 때가 있습니다.", "흥미가 식은 일이나 단순 행정 업무가 유독 버겁습니다.", "직설적인 피드백이 의도치 않게 날카롭게 들릴 수 있습니다."],
+          tips: "완벽한 아이디어가 떠오르기 전에 작은 프로토타입부터 만들어 보세요.",
+          bestMatches: ["ENTJ", "ENFJ"],
+          complementMatch: "ESFP",
+          roles: ["연구원·엔지니어", "콘텐츠 기획자", "UX 리서처"]
+        },
+        ENTJ: {
+          title: "대담한 통솔자",
+          group: "NT",
+          summary: "목표가 생기면 가장 빠른 길을 찾아 사람과 자원을 움직이는 추진력의 소유자입니다. 어려운 상황에서도 중심을 잡고 결단을 내립니다.",
+          keywords: ["강력한 추진력", "결단력", "목표 지향", "명확한 소통"],
+          strengths: ["큰 방향을 제시하고 팀을 일사불란하게 이끕니다.", "문제를 마주하면 회피하지 않고 정면으로 해결합니다.", "피드백을 성장의 기회로 빠르게 흡수합니다."],
+          cautions: ["속도를 우선하다가 주변의 피로감을 놓칠 수 있습니다.", "자신만의 기준이 높아 타인에게도 엄격해지기 쉽습니다.", "아무것도 하지 않는 휴식 시간에 불안감을 느끼기도 합니다."],
+          tips: "중간 점검마다 \"지금 가장 힘든 부분이 뭐야?\"라고 먼저 물어보면 팀워크가 단단해집니다.",
+          bestMatches: ["INTP", "INFP"],
+          complementMatch: "ISFP",
+          roles: ["프로덕트 매니저", "창업가·리더", "경영 컨설턴트"]
+        },
+        ENTP: {
+          title: "뜨거운 논쟁을 즐기는 변론가",
+          group: "NT",
+          summary: "새로운 관점과 유쾌한 대화로 분위기에 활기를 불어넣는 아이디어 탐험가입니다. 불가능해 보이는 일에도 \"왜 안 되지?\"라며 돌파구를 찾습니다.",
+          keywords: ["순발력", "브레인스토밍", "다재다능", "도전 정신"],
+          strengths: ["임기응변이 뛰어나고 위기 속에서도 유머를 잃지 않습니다.", "서로 다른 분야의 지식을 연결해 참신한 기획을 만듭니다.", "고정관념을 깨고 변화의 물꼬를 틉니다."],
+          cautions: ["여러 일을 벌여 놓고 마무리가 흐지부지될 수 있습니다.", "흥미 위주로 논쟁을 이어 가다 상대가 지칠 때가 있습니다.", "세부 일정이나 꼼꼼한 관리 업무를 놓치기 쉽습니다."],
+          tips: "가장 설레는 아이디어 1~2개만 남겨 끝까지 완성하는 경험을 늘려 보세요.",
+          bestMatches: ["INFJ", "INTJ"],
+          complementMatch: "ISFJ",
+          roles: ["마케터·크리에이터", "신사업 기획자", "스타트업 빌더"]
+        },
+        INFJ: {
+          title: "선의의 옹호자",
+          group: "NF",
+          summary: "조용하지만 단단한 신념으로 사람과 세상의 긍정적인 변화를 꿈꾸는 통찰가입니다. 말하지 않은 마음의 결까지 세심하게 읽어 냅니다.",
+          keywords: ["깊은 통찰", "진정성", "따뜻한 신념", "조용한 열정"],
+          strengths: ["타인의 감정과 맥락을 깊이 이해해 신뢰를 얻습니다.", "의미 있는 목표가 있을 때 묵묵히 끝까지 완수합니다.", "창의적인 생각과 현실적인 배려를 조화롭게 담아냅니다."],
+          cautions: ["모두를 실망시키지 않으려다 혼자 에너지를 소진합니다.", "이상과 현실의 간극이 클 때 쉽게 지치곤 합니다.", "마음을 닫으면 예고 없이 관계를 정리하는 경향이 있습니다."],
+          tips: "모든 기대를 채우려 하기보다 오늘 나를 지켜 줄 경계선 하나를 먼저 그어 보세요.",
+          bestMatches: ["ENFP", "ENTP"],
+          complementMatch: "ESTP",
+          roles: ["에디터·작가", "브랜드 디자이너", "상담·코치"]
+        },
+        INFP: {
+          title: "열정적인 중재자",
+          group: "NF",
+          summary: "자기만의 풍부한 내면 세계와 따뜻한 가치를 소중히 여기는 낭만적인 탐구자입니다. 진심이 담긴 이야기와 예술적 감성에서 힘을 얻습니다.",
+          keywords: ["풍부한 감성", "진심 어린 공감", "자유로운 상상", "내면의 가치"],
+          strengths: ["편견 없이 상대의 고유한 매력을 발견하고 응원합니다.", "진정성이 담긴 글, 음악, 디자인으로 깊은 울림을 줍니다.", "스스로 옳다고 믿는 가치에 흔들리지 않는 힘이 있습니다."],
+          cautions: ["비판이나 갈등을 지나치게 개인적으로 받아들일 수 있습니다.", "기분과 컨디션의 기복에 따라 실행력이 크게 달라집니다.", "생각이 너무 많아 현실의 작은 선택에서도 고민이 길어집니다."],
+          tips: "완벽한 감정 상태가 아니어도 '10분만 해 보기'로 가볍게 시동을 걸어 보세요.",
+          bestMatches: ["ENFJ", "ENTJ"],
+          complementMatch: "ESTJ",
+          roles: ["디자이너·일러스트레이터", "스토리텔러", "커뮤니티 매니저"]
+        },
+        ENFJ: {
+          title: "정의로운 사회운동가",
+          group: "NF",
+          summary: "사람들의 가능성을 믿고 따뜻한 격려로 함께 성장하는 분위기를 만드는 리더입니다. 진심 어린 소통으로 자연스럽게 마음을 모읍니다.",
+          keywords: ["리더십", "긍정적 영향력", "세심한 배려", "탁월한 소통"],
+          strengths: ["상대의 강점을 빠르게 알아보고 용기를 불어넣습니다.", "다양한 의견을 아우르며 협업의 에너지를 끌어올립니다.", "책임감이 강해 공동의 목표를 끝까지 챙깁니다."],
+          cautions: ["타인의 기분까지 내 책임으로 떠안고 지칠 수 있습니다.", "갈등을 피하려다 정작 자신의 욕구를 뒤로 미룹니다.", "호의가 돌아오지 않을 때 서운함이 크게 남습니다."],
+          tips: "누군가를 챙기기 전에 \"지금 내가 정말 원하는 건 무엇일까?\"를 먼저 점검해 보세요.",
+          bestMatches: ["INFP", "ISFP"],
+          complementMatch: "ISTP",
+          roles: ["조직문화·HR", "교육·강연가", "PR·커뮤니케이터"]
+        },
+        ENFP: {
+          title: "재기발랄한 활동가",
+          group: "NF",
+          summary: "다채로운 상상력과 밝은 에너지로 일상에 반짝이는 가능성을 더하는 자유로운 영혼입니다. 사람과 이야기가 만나는 곳에서 가장 빛납니다.",
+          keywords: ["풍부한 에너지", "창의적 영감", "따뜻한 친화력", "유연한 태도"],
+          strengths: ["어색한 자리도 금세 편안하고 활기차게 바꿉니다.", "흥미로운 가능성을 빠르게 발견해 주변에 전염시킵니다.", "열린 마음으로 새로운 경험과 사람을 기쁘게 받아들입니다."],
+          cautions: ["반복적이고 단조로운 루틴이 길어지면 집중이 흐트러집니다.", "호기심이 넓어 여러 약속과 프로젝트를 동시에 안게 됩니다.", "밝은 모습 뒤에 남모를 감정 기복을 숨기기 쉽습니다."],
+          tips: "영감이 떠올랐을 때 메모 한 줄과 마감 날짜 하나를 함께 적어 두면 실행력이 배가됩니다.",
+          bestMatches: ["INFJ", "INTJ"],
+          complementMatch: "ISTJ",
+          roles: ["콘텐츠 크리에이터", "서비스 기획자", "이벤트·마케팅"]
+        },
+        ISTJ: {
+          title: "청렴결백한 논리주의자",
+          group: "SJ",
+          summary: "약속과 원칙을 소중히 여기며 묵묵히 제 몫을 해내는 든든한 신뢰의 아이콘입니다. 혼란스러운 상황도 차분하고 정확하게 정돈합니다.",
+          keywords: ["강한 책임감", "정확성", "신뢰감", "체계적 실행"],
+          strengths: ["한 번 맡은 일은 마감과 완성도를 끝까지 지킵니다.", "세부 정보와 예외 상황을 놓치지 않고 꼼꼼히 살핍니다.", "말보다 결과로 보여 주어 주변에 깊은 안정감을 줍니다."],
+          cautions: ["갑작스러운 변화나 기준 없는 요청에 스트레스를 받습니다.", "감정 표현이 담백해 무뚝뚝하다는 오해를 살 수 있습니다.", "익숙한 방식만 고집하다 더 쉬운 길을 놓치기도 합니다."],
+          tips: "가끔은 작은 실험 하나쯤 허용해 보면 의외의 효율과 재미를 만날 수 있습니다.",
+          bestMatches: ["ESFP", "ESTP"],
+          complementMatch: "ENFP",
+          roles: ["재무·회계·감사", "운영·QA 엔지니어", "프로젝트 관리자"]
+        },
+        ISFJ: {
+          title: "용감한 수호자",
+          group: "SJ",
+          summary: "조용한 세심함으로 주변 사람들의 일상을 따뜻하게 받쳐 주는 든든한 조력자입니다. 상대가 지나쳐 버린 작은 디테일까지 기억합니다.",
+          keywords: ["섬세한 배려", "성실함", "안정감", "깊은 기억력"],
+          strengths: ["타인이 불편해하기 전에 먼저 필요한 도움을 챙깁니다.", "차분하고 꾸준한 태도로 팀의 기초를 단단히 지킵니다.", "신뢰를 바탕으로 오래도록 깊어지는 관계를 만듭니다."],
+          cautions: ["거절이 어려워 자신의 시간과 체력을 양보하곤 합니다.", "불만이나 피로를 쌓아 두다가 한꺼번에 터질 수 있습니다.", "새로운 환경에 적응하는 데 시간이 조금 더 필요합니다."],
+          tips: "부탁을 받을 때 \"일정 확인하고 답해 줄게\"라는 한 문장이 큰 여유를 만들어 줍니다.",
+          bestMatches: ["ESFP", "ESTP"],
+          complementMatch: "ENTP",
+          roles: ["고객 경험(CX)", "의료·돌봄 전문가", "오피스·운영 매니저"]
+        },
+        ESTJ: {
+          title: "엄격한 관리자",
+          group: "SJ",
+          summary: "명확한 기준과 현실적인 실행력으로 계획이 실제 성과가 되도록 만드는 조직가입니다. 맡은 공동체를 안정적이고 공정하게 이끕니다.",
+          keywords: ["탁월한 실행력", "명확한 기준", "조직화", "책임감"],
+          strengths: ["복잡한 업무를 체계적으로 정리하고 빠르게 진척시킵니다.", "책임 소재가 분명하며 약속을 철저히 지킵니다.", "현실적인 자원과 시간을 정확하게 배분합니다."],
+          cautions: ["효율 중심의 말투가 상대에게 딱딱하게 전해질 수 있습니다.", "다른 방식의 접근을 비효율적이라고 단정하기 쉽습니다.", "일이 잘 돌아가지 않으면 혼자 모든 짐을 짊어집니다."],
+          tips: "지시나 제안 앞에 \"이 부분이 잘돼서 좋더라\"라는 인정을 더하면 설득력이 훨씬 높아집니다.",
+          bestMatches: ["ISFP", "ISTP"],
+          complementMatch: "INFP",
+          roles: ["비즈니스 오퍼레이션", "PMO·팀 리더", "금융·컨설팅"]
+        },
+        ESFJ: {
+          title: "사교적인 외교관",
+          group: "SJ",
+          summary: "따뜻한 관심과 부지런함으로 모두가 소외되지 않는 자리를 만드는 분위기 메이커입니다. 사람 사이의 신뢰와 온기를 소중히 여깁니다.",
+          keywords: ["따뜻한 친화력", "조율 능력", "성실함", "세심한 챙김"],
+          strengths: ["주변 사람들의 취향과 상황을 잘 기억해 감동을 줍니다.", "팀이 하나로 어우러지도록 자연스럽게 다리를 놓습니다.", "맡은 역할과 일정을 성실하게 챙겨 믿음을 줍니다."],
+          cautions: ["다른 사람의 시선이나 평가에 마음이 쓰이기 쉽습니다.", "모두의 기분을 맞추려다 정작 내 취향을 잊기도 합니다.", "갈등이 생기면 해결보다 봉합을 먼저 택할 때가 있습니다."],
+          tips: "타인을 챙기는 에너지를 일주일에 한 번은 오직 나를 위한 약속에 써 보세요.",
+          bestMatches: ["ISFP", "ISTP"],
+          complementMatch: "INTJ",
+          roles: ["커뮤니티·CS 리드", "교육·상담", "마케팅·이벤트"]
+        },
+        ISTP: {
+          title: "만능 재주꾼",
+          group: "SP",
+          summary: "말보다 손과 경험으로 문제를 풀어내는 쿨하고 실용적인 해결사입니다. 예기치 않은 돌발 상황에서도 침착하게 돌파구를 찾습니다.",
+          keywords: ["실용적 해결", "침착함", "자유로움", "손재주·감각"],
+          strengths: ["복잡한 도구나 상황을 빠르게 익혀 능숙하게 다룹니다.", "위기 상황에서도 감정 기복 없이 가장 현실적인 수를 둡니다.", "불필요한 형식 없이 핵심에 집중하는 효율이 뛰어납니다."],
+          cautions: ["사적인 속마음을 표현하는 데 서툴러 무심해 보일 수 있습니다.", "지나친 간섭이나 길어지는 회의에 쉽게 답답함을 느낍니다.", "관심이 떨어지면 장기 계획을 유지하기 어렵습니다."],
+          tips: "중요한 관계일수록 \"좋았어\", \"고마워\" 같은 짧은 표현만으로도 충분한 온기가 전해집니다.",
+          bestMatches: ["ESFJ", "ESTJ"],
+          complementMatch: "ENFJ",
+          roles: ["엔지니어·개발자", "하드웨어·테크니션", "영상·음향 제작"]
+        },
+        ISFP: {
+          title: "호기심 많은 예술가",
+          group: "SP",
+          summary: "부드러운 감성과 자신만의 리듬으로 일상의 아름다움을 누리는 온화한 자유인입니다. 과장 없이 진솔한 태도로 주변을 편안하게 만듭니다.",
+          keywords: ["섬세한 미감", "온화한 배려", "자기만의 속도", "현재 집중"],
+          strengths: ["색감, 분위기, 작은 디테일을 감각적으로 포착합니다.", "상대의 개성을 있는 그대로 존중해 함께 있으면 편합니다.", "마음이 움직이는 일에는 깊은 몰입과 정성을 담습니다."],
+          cautions: ["갈등이나 압박이 커지면 말없이 피하는 경향이 있습니다.", "거절하거나 자기주장을 꺼내는 것이 부담스럽게 느껴집니다.", "장기적인 마감이나 빡빡한 계획표가 숨 막히게 다가옵니다."],
+          tips: "불편한 마음이 생겼을 때 참기만 하지 말고 작은 단위로 솔직하게 나눠 보세요.",
+          bestMatches: ["ENFJ", "ESFJ"],
+          complementMatch: "ENTJ",
+          roles: ["비주얼·그래픽 디자이너", "포토그래퍼", "라이프스타일 크리에이터"]
+        },
+        ESTP: {
+          title: "모험을 즐기는 사업가",
+          group: "SP",
+          summary: "현장의 생동감과 빠른 실행을 사랑하는 에너지 넘치는 행동파입니다. 머릿속 고민보다 직접 부딪혀 보며 기회를 잡아냅니다.",
+          keywords: ["빠른 실행력", "현장 감각", "낙천적 에너지", "유연한 적응"],
+          strengths: ["변화무쌍한 환경에서도 즉시 적응하고 기회를 찾습니다.", "직관적인 설득력과 유쾌함으로 분위기를 주도합니다.", "문제를 복잡하게 꼬지 않고 현실적으로 빠르게 풉니다."],
+          cautions: ["당장의 재미에 끌려 장기적인 리스크를 가볍게 볼 수 있습니다.", "지루한 반복이나 디테일한 문서 작업에 인내심이 짧습니다.", "직설적인 말이 상대에게 거칠게 닿을 때가 있습니다."],
+          tips: "큰 결정을 내리기 전 딱 하루만 숨을 고르고 체크리스트를 훑어보면 승률이 훨씬 올라갑니다.",
+          bestMatches: ["ISFJ", "ISTJ"],
+          complementMatch: "INFJ",
+          roles: ["세일즈·비즈니스 개발", "현장 프로듀서", "스포츠·아웃도어"]
+        },
+        ESFP: {
+          title: "자유로운 영혼의 연예인",
+          group: "SP",
+          summary: "지금 이 순간의 즐거움을 주변과 아낌없이 나누는 밝은 에너자이저입니다. 평범한 하루도 활기차고 기억에 남는 장면으로 바꿉니다.",
+          keywords: ["유쾌한 매력", "현재의 몰입", "탁월한 사교성", "솔직한 표현"],
+          strengths: ["타인의 기분을 빠르게 눈치채고 웃음을 선물합니다.", "새로운 트렌드와 감각을 자연스럽게 흡수해 활용합니다.", "있는 그대로의 감정을 솔직하게 나눠 관계를 가깝게 만듭니다."],
+          cautions: ["혼자 있는 시간이나 장기 계획 세우기가 어색할 수 있습니다.", "감정과 흥미에 따라 소비나 일정이 즉흥적으로 커지곤 합니다.", "무거운 갈등이나 진지한 대화를 미루고 싶어집니다."],
+          tips: "즐거움을 즐기되 다음 달의 나에게 남겨 둘 작은 안전망 하나를 함께 챙겨 보세요.",
+          bestMatches: ["ISFJ", "ISTJ"],
+          complementMatch: "INTP",
+          roles: ["크리에이터·호스트", "패션·브랜드 마케터", "서비스·엔터테인먼트"]
+        }
+      };
+
+      const ALL_TYPES = Object.keys(PROFILES);
+
+      // Theme management
+      const THEME_KEY = "mbti_10q_theme_v1";
+      const themeIcon = document.getElementById("theme-icon");
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+
+      function isDarkActive() {
+        const attr = document.documentElement.getAttribute("data-theme");
+        if (attr) return attr === "dark";
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      }
+
+      function syncThemeIcon() {
+        if (isDarkActive()) {
+          themeIcon.innerHTML = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+        } else {
+          themeIcon.innerHTML = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>';
+        }
+      }
+
+      try {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (_) {}
+      syncThemeIcon();
+
+      themeToggleBtn.addEventListener("click", () => {
+        const next = isDarkActive() ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+        syncThemeIcon();
+      });
+
+      const state = {
+        view: "intro",
+        currentIndex: 0,
+        answers: {},
+        result: null,
+        selectedType: null,
+        exploreFilter: "ALL",
+        showBreakdown: false,
+        history: [],
+        returnToView: "intro",
+        advancing: false
+      };
+
+      const STORAGE_KEY = "mbti_10q_history_v1";
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state.history = JSON.parse(saved).slice(0, 5);
+      } catch (_) {}
+
+      function saveHistory(entry) {
+        state.history = [entry, ...state.history].slice(0, 5);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.history)); } catch (_) {}
+      }
+
+      const mainEl = document.getElementById("main-content");
+      const navExploreBtn = document.getElementById("nav-explore-btn");
+      const navRestartBtn = document.getElementById("nav-restart-btn");
+      const brandHomeBtn = document.getElementById("brand-home-btn");
+      const historyCountLabel = document.getElementById("history-count-label");
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (ch) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[ch]));
+      }
+
+      function computeResult() {
+        const counts = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+        QUESTIONS.forEach((q) => {
+          const opt = q.options.find((o) => o.key === state.answers[q.id]);
+          if (!opt) return;
+          Object.entries(opt.scores).forEach(([trait, val]) => {
+            counts[trait] += val;
+          });
+        });
+
+        const axes = [
+          { left: "E", right: "I", leftName: "외향", rightName: "내향", label: "에너지 방향", color: "var(--chart-1)" },
+          { left: "S", right: "N", leftName: "감각", rightName: "직관", label: "인식 방식", color: "var(--chart-2)" },
+          { left: "T", right: "F", leftName: "사고", rightName: "감정", label: "판단 기준", color: "var(--chart-3)" },
+          { left: "J", right: "P", leftName: "판단", rightName: "인식", label: "생활 양식", color: "var(--chart-4)" }
+        ].map((ax) => {
+          const l = counts[ax.left];
+          const r = counts[ax.right];
+          const total = l + r || 3;
+          const winner = l >= r ? ax.left : ax.right;
+          const winCount = Math.max(l, r);
+          return {
+            ...ax,
+            leftCount: l,
+            rightCount: r,
+            total,
+            winner,
+            winnerName: l >= r ? ax.leftName : ax.rightName,
+            winnerPct: Math.round((winCount / total) * 100),
+            leftPct: Math.round((l / total) * 100),
+            rightPct: Math.round((r / total) * 100)
+          };
+        });
+
+        return {
+          type: axes.map((a) => a.winner).join(""),
+          axes,
+          counts,
+          createdAt: new Date().toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })
+        };
+      }
+
+      function updateHeader() {
+        navRestartBtn.classList.toggle("hidden", state.view === "intro");
+        navExploreBtn.textContent = state.view === "explore" ? "검사로 돌아가기" : "16유형 보기";
+        if (state.history.length > 0) {
+          historyCountLabel.classList.remove("hidden");
+          historyCountLabel.textContent = `최근 기록 ${state.history.length}건 저장됨`;
+        } else {
+          historyCountLabel.classList.add("hidden");
+        }
+      }
+
+      function render() {
+        updateHeader();
+        if (state.view === "intro") renderIntro();
+        else if (state.view === "quiz") renderQuiz();
+        else if (state.view === "analyzing") renderAnalyzing();
+        else if (state.view === "result") renderResult();
+        else if (state.view === "explore") renderExplore();
+        else if (state.view === "detail") renderTypeDetail(state.selectedType);
+      }
+
+      function renderIntro() {
+        const recentHtml = state.history.length > 0
+          ? `
+            <div class="history-wrap">
+              <div class="history-label">최근 검사 기록</div>
+              <div class="chip-wrap">
+                ${state.history.map((h) => `
+                  <button type="button" data-open-type="${h.type}" class="history-chip">
+                    <strong>${h.type}</strong>
+                    <span class="muted">${escapeHtml(PROFILES[h.type]?.title || "")}</span>
+                    <span class="muted" style="opacity:0.75">${escapeHtml(h.createdAt || "")}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          `
+          : "";
+
+        mainEl.innerHTML = `
+          <section class="enter" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+            <div class="card">
+              <h1>10가지 일상 질문으로<br />알아보는 나의 MBTI</h1>
+              <p class="lead">
+                길고 지루한 문항 대신 꼭 필요한 10개의 현실적인 시나리오로 구성했습니다.
+                E/I · S/N · T/F · J/P 네 가지 축을 모두 <strong style="color:var(--fg)">각 3문항씩 균형 있게</strong> 측정해 동점 없이 또렷한 결과를 알려 드립니다.
+              </p>
+
+              <div class="axes-preview">
+                ${[
+                  { code: "E / I", name: "에너지 방향", count: "3문항", color: "var(--chart-1)" },
+                  { code: "S / N", name: "인식 방식", count: "3문항", color: "var(--chart-2)" },
+                  { code: "T / F", name: "판단 기준", count: "3문항", color: "var(--chart-3)" },
+                  { code: "J / P", name: "생활 양식", count: "3문항", color: "var(--chart-4)" }
+                ].map((ax) => `
+                  <div class="subcard">
+                    <div class="axis-mini-head">
+                      <span class="axis-mini-code">${ax.code}</span>
+                      <span class="dot" style="background:${ax.color}"></span>
+                    </div>
+                    <div class="axis-mini-name">${ax.name}</div>
+                    <div class="axis-mini-cnt">${ax.count}</div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="cta-row">
+                <button id="start-btn" type="button" class="btn btn-primary btn-lg">검사 시작하기</button>
+                <button id="intro-explore-btn" type="button" class="btn btn-outline btn-lg">16가지 유형 미리보기</button>
+              </div>
+
+              <div class="meta-row">
+                <span>• 소요 시간 약 1분</span>
+                <span>• 선택 즉시 다음 문항 이동</span>
+                <span>• 키보드 단축키 1~4 지원</span>
+              </div>
+
+              ${recentHtml}
+            </div>
+          </section>
+        `;
+
+        document.getElementById("start-btn").addEventListener("click", startQuiz);
+        document.getElementById("intro-explore-btn").addEventListener("click", () => {
+          state.returnToView = "intro";
+          state.view = "explore";
+          render();
+        });
+        mainEl.querySelectorAll("[data-open-type]").forEach((btn) => {
+          btn.addEventListener("click", () => openTypeDetail(btn.dataset.openType, "intro"));
+        });
+      }
+
+      function startQuiz() {
+        state.answers = {};
+        state.currentIndex = 0;
+        state.result = null;
+        state.showBreakdown = false;
+        state.advancing = false;
+        state.view = "quiz";
+        render();
+      }
+
+      function renderQuiz() {
+        const q = QUESTIONS[state.currentIndex];
+        const total = QUESTIONS.length;
+        const answeredCount = Object.keys(state.answers).length;
+        const progressPct = Math.round(((state.currentIndex + 1) / total) * 100);
+        const picked = state.answers[q.id];
+        const isScenario = q.options.length === 4;
+
+        mainEl.innerHTML = `
+          <section class="enter" style="flex:1;display:flex;flex-direction:column;">
+            <div>
+              <div class="progress-head">
+                <strong style="font-variant-numeric:tabular-nums;">질문 ${q.id} / ${total}</strong>
+                <span class="muted">${escapeHtml(q.category)} · ${escapeHtml(q.axesLabel)}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-bar" style="width:${progressPct}%"></div>
+              </div>
+              <div class="step-dots">
+                ${QUESTIONS.map((item, idx) => {
+                  const isCurr = idx === state.currentIndex;
+                  const isDone = Boolean(state.answers[item.id]);
+                  const canJump = isDone || idx <= answeredCount;
+                  return `<button type="button" data-jump="${idx}" ${canJump ? "" : "disabled"} aria-label="질문 ${item.id}" class="step-dot ${isCurr ? "is-current" : isDone ? "is-done" : ""}"></button>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="card card-compact" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <h2>${escapeHtml(q.prompt)}</h2>
+                <p class="lead" style="margin-top:8px;font-size:13px;">${escapeHtml(q.sub)}</p>
+
+                <div class="options-grid ${isScenario ? "cols-2" : ""}">
+                  ${q.options.map((opt, idx) => `
+                    <button type="button" data-option="${opt.key}" data-selected="${picked === opt.key}" class="option-card">
+                      <span class="option-num">${idx + 1}</span>
+                      <div style="min-width:0;flex:1;">
+                        <div class="option-text">${escapeHtml(opt.text)}</div>
+                        <div class="option-hint">${escapeHtml(opt.hint)}</div>
+                      </div>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="quiz-footer">
+                <button id="prev-btn" type="button" ${state.currentIndex === 0 ? "disabled" : ""} class="btn btn-sm ${state.currentIndex === 0 ? "btn-disabled" : "btn-outline"}">
+                  ← 이전 질문
+                </button>
+                <span class="quiz-hint-key">숫자 키 ${isScenario ? "1~4" : "1·2"}로 빠르게 선택</span>
+                ${
+                  state.currentIndex < total - 1
+                    ? `<button id="next-btn" type="button" ${picked ? "" : "disabled"} class="btn btn-sm ${picked ? "btn-primary" : "btn-disabled"}">다음 →</button>`
+                    : `<button id="finish-btn" type="button" ${picked ? "" : "disabled"} class="btn btn-sm ${picked ? "btn-primary" : "btn-disabled"}">결과 보기</button>`
+                }
+              </div>
+            </div>
+          </section>
+        `;
+
+        mainEl.querySelectorAll("[data-option]").forEach((btn) => {
+          btn.addEventListener("click", () => selectOption(q.id, btn.dataset.option));
+        });
+        mainEl.querySelectorAll("[data-jump]").forEach((btn) => {
+          if (!btn.disabled) {
+            btn.addEventListener("click", () => {
+              state.currentIndex = Number(btn.dataset.jump);
+              render();
+            });
+          }
+        });
+        document.getElementById("prev-btn").addEventListener("click", () => {
+          if (state.currentIndex > 0) {
+            state.currentIndex -= 1;
+            render();
+          }
+        });
+        const nextBtn = document.getElementById("next-btn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            if (state.answers[q.id] && state.currentIndex < total - 1) {
+              state.currentIndex += 1;
+              render();
+            }
+          });
+        }
+        const finishBtn = document.getElementById("finish-btn");
+        if (finishBtn) finishBtn.addEventListener("click", finishQuiz);
+      }
+
+      function selectOption(questionId, optionKey) {
+        if (state.advancing) return;
+        state.answers[questionId] = optionKey;
+
+        mainEl.querySelectorAll("[data-option]").forEach((btn) => {
+          btn.dataset.selected = String(btn.dataset.option === optionKey);
+        });
+
+        state.advancing = true;
+        setTimeout(() => {
+          state.advancing = false;
+          if (state.view !== "quiz") return;
+          if (state.currentIndex < QUESTIONS.length - 1) {
+            state.currentIndex += 1;
+            render();
+          } else {
+            finishQuiz();
+          }
+        }, 210);
+      }
+
+      function finishQuiz() {
+        const unansweredIdx = QUESTIONS.findIndex((q) => !state.answers[q.id]);
+        if (unansweredIdx !== -1) {
+          state.currentIndex = unansweredIdx;
+          showToast(`질문 ${unansweredIdx + 1}번을 선택해 주세요.`);
+          render();
+          return;
+        }
+        state.view = "analyzing";
+        render();
+        setTimeout(() => {
+          const computed = computeResult();
+          state.result = computed;
+          saveHistory({ type: computed.type, createdAt: computed.createdAt });
+          state.view = "result";
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, 700);
+      }
+
+      function renderAnalyzing() {
+        mainEl.innerHTML = `
+          <section class="enter">
+            <div class="card analyzing-box">
+              <div class="spinner-shell">
+                <svg class="spin" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="9" opacity="0.22"></circle>
+                  <path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <h2 style="font-size:17px;">성향을 분석하고 있어요</h2>
+              <p class="lead" style="font-size:12.5px;margin-top:6px;">10개의 선택을 E/I · S/N · T/F · J/P 4축으로 정리 중입니다.</p>
+            </div>
+          </section>
+        `;
+      }
+
+      function buildRadarSvg(axes) {
+        const cx = 140, cy = 110, maxR = 64;
+        const strengthPts = [
+          { label: `${axes[0].winner} ${axes[0].winnerPct}%`, x: cx, y: cy - (axes[0].winnerPct / 100) * maxR, lx: cx, ly: cy - maxR - 14, anchor: "middle", color: axes[0].color },
+          { label: `${axes[1].winner} ${axes[1].winnerPct}%`, x: cx + (axes[1].winnerPct / 100) * maxR, y: cy, lx: cx + maxR + 12, ly: cy + 4, anchor: "start", color: axes[1].color },
+          { label: `${axes[2].winner} ${axes[2].winnerPct}%`, x: cx, y: cy + (axes[2].winnerPct / 100) * maxR, lx: cx, ly: cy + maxR + 22, anchor: "middle", color: axes[2].color },
+          { label: `${axes[3].winner} ${axes[3].winnerPct}%`, x: cx - (axes[3].winnerPct / 100) * maxR, y: cy, lx: cx - maxR - 12, ly: cy + 4, anchor: "end", color: axes[3].color }
+        ];
+        const poly = strengthPts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+        const outer = `${cx},${cy - maxR} ${cx + maxR},${cy} ${cx},${cy + maxR} ${cx - maxR},${cy}`;
+        const mid = `${cx},${cy - maxR * 0.67} ${cx + maxR * 0.67},${cy} ${cx},${cy + maxR * 0.67} ${cx - maxR * 0.67},${cy}`;
+        const inner = `${cx},${cy - maxR * 0.33} ${cx + maxR * 0.33},${cy} ${cx},${cy + maxR * 0.33} ${cx - maxR * 0.33},${cy}`;
+
+        return `
+          <svg viewBox="0 0 280 220" width="236" height="186" role="img" aria-label="4축 성향 강도 그래프" style="max-width:100%;height:auto;flex-shrink:0;">
+            <polygon points="${outer}" fill="none" stroke="var(--border)" stroke-width="1"></polygon>
+            <polygon points="${mid}" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"></polygon>
+            <polygon points="${inner}" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.5"></polygon>
+            <line x1="${cx}" y1="${cy - maxR}" x2="${cx}" y2="${cy + maxR}" stroke="var(--border)" stroke-width="1"></line>
+            <line x1="${cx - maxR}" y1="${cy}" x2="${cx + maxR}" y2="${cy}" stroke="var(--border)" stroke-width="1"></line>
+            <polygon points="${poly}" fill="var(--primary)" fill-opacity="0.18" stroke="var(--primary)" stroke-width="2"></polygon>
+            ${strengthPts.map((p) => `
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${p.color}" stroke="var(--card)" stroke-width="1.5"></circle>
+              <text x="${p.lx}" y="${p.ly}" text-anchor="${p.anchor}" font-size="12" font-weight="600" fill="var(--fg)">${p.label}</text>
+            `).join("")}
+          </svg>
+        `;
+      }
+
+      function renderResult() {
+        const res = state.result;
+        const profile = PROFILES[res.type];
+        const group = GROUP_META[profile.group];
+
+        const breakdownHtml = state.showBreakdown
+          ? `
+            <div class="review-list">
+              ${QUESTIONS.map((q) => {
+                const opt = q.options.find((o) => o.key === state.answers[q.id]);
+                const traits = opt ? Object.keys(opt.scores).join(" + ") : "";
+                return `
+                  <div class="subcard review-item">
+                    <div style="min-width:0;">
+                      <div style="font-weight:600;">Q${q.id}. ${escapeHtml(q.prompt)}</div>
+                      <div class="muted" style="margin-top:4px;">${escapeHtml(opt ? opt.text : "")}</div>
+                    </div>
+                    <span class="review-badge">${traits}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `
+          : "";
+
+        mainEl.innerHTML = `
+          <section class="enter stack">
+            <div class="card">
+              <div class="hero-flex">
+                <div style="min-width:0;flex:1;">
+                  <div class="group-line">
+                    <span class="dot" style="background:${group.color}"></span>
+                    <span>${group.name} (${profile.group}) · ${group.desc}</span>
+                  </div>
+                  <div class="type-row">
+                    <h1 class="type-code">${res.type}</h1>
+                    <span class="type-title">${escapeHtml(profile.title)}</span>
+                  </div>
+                  <p class="lead">${escapeHtml(profile.summary)}</p>
+                  <div class="tag-row">
+                    ${profile.keywords.map((kw) => `<span class="tag">#${escapeHtml(kw)}</span>`).join("")}
+                  </div>
+                </div>
+                <div class="radar-wrap">${buildRadarSvg(res.axes)}</div>
+              </div>
+
+              <div class="action-bar">
+                <button id="copy-result-btn" type="button" class="btn btn-primary">결과 복사하기</button>
+                <button id="retake-btn" type="button" class="btn btn-outline">다시 검사하기</button>
+                <button id="result-explore-btn" type="button" class="btn btn-ghost-muted">다른 유형 비교</button>
+              </div>
+            </div>
+
+            <div class="card card-compact">
+              <div class="section-head">
+                <h3>4가지 성향 지표</h3>
+                <span class="section-sub">각 축당 3문항 균형 집계</span>
+              </div>
+              <div class="axis-list">
+                ${res.axes.map((ax) => {
+                  const leftWins = ax.winner === ax.left;
+                  return `
+                    <div>
+                      <div class="axis-bar-labels">
+                        <span style="${leftWins ? "font-weight:700;color:var(--fg)" : "color:var(--muted)"}">
+                          ${ax.left} ${ax.leftName} ${ax.leftPct}% <span style="opacity:0.7">(${ax.leftCount}/3)</span>
+                        </span>
+                        <span class="muted">${ax.label}</span>
+                        <span style="${!leftWins ? "font-weight:700;color:var(--fg)" : "color:var(--muted)"}">
+                          <span style="opacity:0.7">(${ax.rightCount}/3)</span> ${ax.rightPct}% ${ax.rightName} ${ax.right}
+                        </span>
+                      </div>
+                      <div class="axis-bar-track">
+                        <div class="axis-bar-seg" style="width:${ax.leftPct}%;background:${leftWins ? ax.color : "transparent"}"></div>
+                        <div class="axis-bar-seg" style="width:${ax.rightPct}%;margin-left:auto;background:${!leftWins ? ax.color : "transparent"}"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card card-compact">
+                <h3>빛나는 강점</h3>
+                <ul class="bullet-list">
+                  ${profile.strengths.map((s) => `<li><span class="bullet-dot" style="background:var(--success)"></span><span>${escapeHtml(s)}</span></li>`).join("")}
+                </ul>
+              </div>
+              <div class="card card-compact">
+                <h3>조금만 주의할 점</h3>
+                <ul class="bullet-list muted">
+                  ${profile.cautions.map((c) => `<li><span class="bullet-dot" style="background:var(--warning)"></span><span>${escapeHtml(c)}</span></li>`).join("")}
+                </ul>
+              </div>
+            </div>
+
+            <div class="card card-compact">
+              <div class="subcard tip-box">
+                <div class="tip-label">오늘의 한 줄 팁</div>
+                <p class="tip-text">${escapeHtml(profile.tips)}</p>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="history-label">잘 맞는 유형 · 클릭해 보기</div>
+                  <div class="chip-wrap">
+                    ${profile.bestMatches.map((code) => `
+                      <button type="button" data-open-type="${code}" class="history-chip">
+                        <strong>${code}</strong>
+                        <span class="muted">${escapeHtml(PROFILES[code].title)}</span>
+                      </button>
+                    `).join("")}
+                    <button type="button" data-open-type="${profile.complementMatch}" class="history-chip">
+                      <span class="muted">보완</span>
+                      <strong>${profile.complementMatch}</strong>
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <div class="history-label">어울리는 역할 · 키워드</div>
+                  <div class="chip-wrap">
+                    ${profile.roles.map((r) => `<span class="tag">${escapeHtml(r)}</span>`).join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-compact">
+              <button id="toggle-breakdown-btn" type="button" style="width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:0;padding:0;color:var(--fg);">
+                <h3 style="margin:0;">내 답변 10개 다시 보기</h3>
+                <span class="section-sub">${state.showBreakdown ? "접기 ▲" : "펼치기 ▼"}</span>
+              </button>
+              ${breakdownHtml}
+            </div>
+          </section>
+        `;
+
+        document.getElementById("copy-result-btn").addEventListener("click", copyResultText);
+        document.getElementById("retake-btn").addEventListener("click", startQuiz);
+        document.getElementById("result-explore-btn").addEventListener("click", () => {
+          state.returnToView = "result";
+          state.view = "explore";
+          render();
+        });
+        document.getElementById("toggle-breakdown-btn").addEventListener("click", () => {
+          state.showBreakdown = !state.showBreakdown;
+          render();
+        });
+        mainEl.querySelectorAll("[data-open-type]").forEach((btn) => {
+          btn.addEventListener("click", () => openTypeDetail(btn.dataset.openType, "result"));
+        });
+      }
+
+      function copyResultText() {
+        const res = state.result;
+        if (!res) return;
+        const p = PROFILES[res.type];
+        const axisLine = res.axes.map((a) => `${a.winner} ${a.winnerPct}%`).join(" · ");
+        const text = `[10문항 MBTI 검사 결과]\n나의 유형: ${res.type} (${p.title})\n지표: ${axisLine}\n한 줄 설명: ${p.summary}\n강점 키워드: ${p.keywords.map((k) => "#" + k).join(" ")}\n테스트 해보기: ${window.location.href}`;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast("결과가 클립보드에 복사되었어요!"))
+            .catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("결과가 복사되었어요!");
+        } catch (_) {
+          showToast("복사에 실패했어요. 다시 시도해 주세요.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function openTypeDetail(typeCode, fromView) {
+        state.selectedType = typeCode;
+        state.returnToView = fromView || state.view;
+        state.view = "detail";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderExplore() {
+        const filter = state.exploreFilter;
+        const filtered = ALL_TYPES.filter((code) => filter === "ALL" || PROFILES[code].group === filter);
+
+        mainEl.innerHTML = `
+          <section class="enter stack">
+            <div class="section-head" style="flex-wrap:wrap;align-items:flex-end;">
+              <div>
+                <h1 style="font-size:23px;">16가지 MBTI 유형</h1>
+                <p class="lead" style="margin-top:4px;font-size:13px;">관심 있는 유형을 눌러 성향, 강점, 궁합을 살펴보세요.</p>
+              </div>
+              <button id="back-from-explore-btn" type="button" class="link-btn">← 돌아가기</button>
+            </div>
+
+            <div class="filter-strip">
+              ${[
+                { id: "ALL", label: "전체 16" },
+                { id: "NT", label: "분석형 NT" },
+                { id: "NF", label: "외교형 NF" },
+                { id: "SJ", label: "관리자형 SJ" },
+                { id: "SP", label: "탐험가형 SP" }
+              ].map((t) => `<button type="button" data-filter="${t.id}" data-active="${filter === t.id}" class="filter-tab">${t.label}</button>`).join("")}
+            </div>
+
+            <div class="explore-grid">
+              ${filtered.map((code) => {
+                const p = PROFILES[code];
+                const g = GROUP_META[p.group];
+                const isMine = state.result && state.result.type === code;
+                return `
+                  <button type="button" data-open-type="${code}" class="type-tile ${isMine ? "is-mine" : ""}">
+                    <div class="section-head">
+                      <span class="dot" style="background:${g.color}"></span>
+                      <span class="section-sub">${isMine ? "내 유형" : g.name}</span>
+                    </div>
+                    <div class="type-tile-code">${code}</div>
+                    <div class="type-tile-title">${escapeHtml(p.title)}</div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+
+        document.getElementById("back-from-explore-btn").addEventListener("click", () => {
+          state.view = state.result && state.returnToView === "result" ? "result" : "intro";
+          render();
+        });
+        mainEl.querySelectorAll("[data-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.exploreFilter = btn.dataset.filter;
+            render();
+          });
+        });
+        mainEl.querySelectorAll("[data-open-type]").forEach((btn) => {
+          btn.addEventListener("click", () => openTypeDetail(btn.dataset.openType, "explore"));
+        });
+      }
+
+      function renderTypeDetail(code) {
+        const p = PROFILES[code];
+        if (!p) { state.view = "explore"; render(); return; }
+        const g = GROUP_META[p.group];
+        const isMine = state.result && state.result.type === code;
+
+        mainEl.innerHTML = `
+          <section class="enter stack">
+            <div class="section-head">
+              <button id="detail-back-btn" type="button" class="link-btn">← 이전 화면으로</button>
+              ${isMine ? `<span class="tag">내 검사 결과</span>` : ""}
+            </div>
+
+            <div class="card">
+              <div class="group-line">
+                <span class="dot" style="background:${g.color}"></span>
+                <span>${g.name} (${p.group}) · ${g.desc}</span>
+              </div>
+              <div class="type-row">
+                <h1 class="type-code">${code}</h1>
+                <span class="type-title">${escapeHtml(p.title)}</span>
+              </div>
+              <p class="lead">${escapeHtml(p.summary)}</p>
+              <div class="tag-row">
+                ${p.keywords.map((kw) => `<span class="tag">#${escapeHtml(kw)}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card card-compact">
+                <h3>빛나는 강점</h3>
+                <ul class="bullet-list">
+                  ${p.strengths.map((s) => `<li><span class="bullet-dot" style="background:var(--success)"></span><span>${escapeHtml(s)}</span></li>`).join("")}
+                </ul>
+              </div>
+              <div class="card card-compact">
+                <h3>조금만 주의할 점</h3>
+                <ul class="bullet-list muted">
+                  ${p.cautions.map((c) => `<li><span class="bullet-dot" style="background:var(--warning)"></span><span>${escapeHtml(c)}</span></li>`).join("")}
+                </ul>
+              </div>
+            </div>
+
+            <div class="card card-compact">
+              <div class="subcard tip-box">
+                <div class="tip-label">오늘의 한 줄 팁</div>
+                <p class="tip-text">${escapeHtml(p.tips)}</p>
+              </div>
+              <div class="grid-2">
+                <div>
+                  <div class="history-label">잘 맞는 유형</div>
+                  <div class="chip-wrap">
+                    ${p.bestMatches.map((m) => `<button type="button" data-open-type="${m}" class="history-chip"><strong>${m}</strong></button>`).join("")}
+                    <button type="button" data-open-type="${p.complementMatch}" class="history-chip"><span class="muted">보완</span><strong>${p.complementMatch}</strong></button>
+                  </div>
+                </div>
+                <div>
+                  <div class="history-label">어울리는 역할</div>
+                  <div class="chip-wrap">
+                    ${p.roles.map((r) => `<span class="tag">${escapeHtml(r)}</span>`).join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+
+        document.getElementById("detail-back-btn").addEventListener("click", () => {
+          state.view = state.returnToView === "result" && state.result ? "result"
+            : state.returnToView === "intro" ? "intro"
+            : "explore";
+          render();
+        });
+        mainEl.querySelectorAll("[data-open-type]").forEach((btn) => {
+          btn.addEventListener("click", () => openTypeDetail(btn.dataset.openType, state.returnToView));
+        });
+      }
+
+      brandHomeBtn.addEventListener("click", () => { state.view = "intro"; render(); });
+      navRestartBtn.addEventListener("click", () => { state.view = "intro"; render(); });
+      navExploreBtn.addEventListener("click", () => {
+        if (state.view === "explore") {
+          state.view = state.result ? "result" : "intro";
+        } else {
+          state.returnToView = state.view === "result" ? "result" : "intro";
+          state.view = "explore";
+        }
+        render();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (state.view !== "quiz") return;
+        const q = QUESTIONS[state.currentIndex];
+        const keyNum = Number(e.key);
+        if (keyNum >= 1 && keyNum <= q.options.length) {
+          e.preventDefault();
+          selectOption(q.id, q.options[keyNum - 1].key);
+        } else if (e.key === "ArrowLeft" || e.key === "Backspace") {
+          if (state.currentIndex > 0) {
+            e.preventDefault();
+            state.currentIndex -= 1;
+            render();
+          }
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
